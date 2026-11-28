@@ -49,7 +49,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "latest": "npm i @indra.ai/deva@latest --save",
+    "latest": "npm i @indra.ai/deva@latest mongodb@latest --save",
     "test": "node --test"
   },
   "repository": {
@@ -73,7 +73,7 @@
   },
   "dependencies": {
     "@indra.ai/deva": "^1.67.26",
-    "mongodb": "^6.1.0"
+    "mongodb": "^7.9.1"
   },
   "data": {
     "agent": {
@@ -113,9 +113,9 @@
         "color": "rgb(252,183,84)",
         "bgcolor": "rgb(0,0,0)",
         "emoji": "/devas/report/emoji.png",
-        "avatar": "/devas/report/avatar.png",
+        "avatar": "/devas/report/avatar.jpg",
         "image": "/devas/report/image.png",
-        "background": "/devas/report/background.png",
+        "background": "/devas/report/background.jpg",
         "owner": "Quinn Michaels",
         "creator": "Quinn Michaels",
         "salute": "🤝🫡📊🕉️🇺🇸",

@@ -40,9 +40,7 @@ const ReportDeva = new Deva({
 		process(input) {return input.trim();}
 	},
 	listeners: {},
-	devas: {
-		// research,
-	},
+	devas: {},
 	modules: {
 		client: false,
 	},
@@ -54,9 +52,17 @@ const ReportDeva = new Deva({
 		the interactions to json log file.
 		***************/
 		async write(type, packet) {
+			if (!this.modules.client) return;
 			const database = this.modules.client.db(this.vars.database);
 			const collection = database.collection(type);
-			return await collection.insertOne(packet);
+			const write = collection.insertOne(packet);
+			this.vars.pending.add(write)
+			try {
+				return await write;
+			} 
+			finally {
+				this.vars.pending.delete(write);				
+			}
 		},
 	},
 	methods: {
@@ -77,14 +83,17 @@ const ReportDeva = new Deva({
 		const {VLA} = this.info();
 		const {uri,database} = this.report().global?.mongo || {};
 		if (uri) this.modules.client = new MongoClient(uri); // build the client if uri is set
-		this.vars.database = database;
+		this.vars.pending = new Set();
+		this.vars.database = `${database}_${this.client().id}`;
 		this.prompt(`${this.vars.messages.ready} > VLA:${VLA.uid}`);
 		return resolve(data);
 	},
 	onStop(data, resolve) {
 		const {client} = this.modules;
 		if (!client) return this.close(data, resolve);
-		return client.close().then(() => this.close(data, resolve)); // close the database before shutdown
+		// finish pending writes, then close the database before shutdown
+		// Deva wrote this line of genius code. Just letting you know.
+		return Promise.allSettled([...this.vars.pending]).then(() => client.close()).then(() => this.close(data, resolve));
 	},
 	onError(err, data, reject) {
 		this.prompt(this.vars.messages.error);

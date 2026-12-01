@@ -27,8 +27,10 @@ const TIERS = ['md5', 'sha256', 'sha512'];
 const PLACEHOLDER = /::[a-z-]+::|\{\{profile\.[a-z]+\}\}/;
 
 // test database: the uri can change, the database name is fixed so the after hook only ever drops the test database.
+const CLIENT_ID = `${Date.now()}${Math.floor(Math.random() * 1e7)}`.padEnd(20, '0').slice(0, 20);
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017';
 const REPORT_DB = 'deva_report_test';
+const REPORT_DB_ID = `${REPORT_DB}_${CLIENT_ID}`;
 
 // check the server once before the tests are defined so the MongoDB tests can skip cleanly.
 const mongo = new MongoClient(MONGO_URI, {serverSelectionTimeoutMS: 2000});
@@ -41,7 +43,7 @@ if (MONGO_SKIP) console.log(`⏭️ ${MONGO_SKIP}`);
 // stub client built in code: the core VLA for the core check, the agent VLA for Report Deva
 // and the mongo settings for the report feature. useMongo false leaves the report feature without a database.
 const client = (agentVLA = pkg.VLA, useMongo = true, uri = MONGO_URI, methods = false) => ({
-	id: '00000000000000000000',
+	id: CLIENT_ID,
 	key: 'client',
 	VLA: structuredClone(core.VLA),
 	prompt: {
@@ -53,7 +55,7 @@ const client = (agentVLA = pkg.VLA, useMongo = true, uri = MONGO_URI, methods = 
 		},
 	},
 	profile: {
-		id: '00000000000000000000',
+		id: CLIENT_ID,
 		name: 'Test Client',
 		describe: 'Test client for Report Deva',
 		lang: 'en',
@@ -81,7 +83,7 @@ let reportClient = false; // Report Deva's own MongoClient, kept so the after ho
 
 after(async () => {
 	if (!MONGO_SKIP) {
-		await mongo.db(REPORT_DB).dropDatabase();
+		await mongo.db(REPORT_DB_ID).dropDatabase();
 	}
 	await mongo.close();
 	if (reportClient) await reportClient.close();
@@ -116,7 +118,7 @@ test('report comes online and walks to ready', async () => {
 	for (const t of TIERS) assert.equal(typeof data[t], 'string', `${t} hash`);
 	assert.ok(prompts.includes(`${REPORT.vars.messages.ready} > VLA:${pkg.VLA.uid}`), 'onReady prompts the ready message');
 	assert.ok(REPORT.modules.client instanceof MongoClient, 'onReady builds the MongoClient');
-	assert.equal(REPORT.vars.database, REPORT_DB, 'onReady sets the report database');
+	assert.equal(REPORT.vars.database, REPORT_DB_ID, 'onReady sets the report database');
 	reportClient = REPORT.modules.client;
 });
 
@@ -160,7 +162,7 @@ test('write inserts a document into the reports collection', {skip: MONGO_SKIP},
 	const ans = await REPORT.methods.write(payload);
 	assert.equal(ans.text, 'see data');
 	assert.equal(ans.data.acknowledged, true);
-	const doc = await mongo.db(REPORT_DB).collection('reports').findOne({'id.uid': 'write-test-1'});
+	const doc = await mongo.db(REPORT_DB_ID).collection('reports').findOne({'id.uid': 'write-test-1'});
 	assert.equal(doc?.content, 'hello report');
 });
 
@@ -216,7 +218,7 @@ test('a stop and init restart builds a new MongoClient and can write again', {sk
 	const payload = {id: {uid: 'write-restart-1'}, content: 'after restart', created: Date.now()};
 	const ans = await REPORT.methods.write(payload);
 	assert.equal(ans.data.acknowledged, true);
-	const doc = await mongo.db(REPORT_DB).collection('reports').findOne({'id.uid': 'write-restart-1'});
+	const doc = await mongo.db(REPORT_DB_ID).collection('reports').findOne({'id.uid': 'write-restart-1'});
 	assert.equal(doc?.content, 'after restart');
 });
 

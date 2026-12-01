@@ -4,9 +4,9 @@ Report Deva is the chain-of-custody reporting agent for Indra.ai and Deva.world.
 
 ## Requirements
 
-- Node.js with npm. Report Deva's `package.json` sets no `engines`. Deva Core 1.67.26 declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
+- Node.js with npm. Report Deva's `package.json` sets no `engines`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
 - A project with `"type": "module"` in its `package.json`. Report Deva is an ES module.
-- `@indra.ai/deva` `^1.67.26` (Deva Core) and `mongodb` `^6.1.0`. Both install with Report Deva.
+- `@indra.ai/deva` (Deva Core) and `mongodb` `^6.1.0`. Both install with Report Deva.
 - A MongoDB server if you want reports saved. A local `mongod` at `mongodb://127.0.0.1:27017` is enough.
 
 ## Install
@@ -24,7 +24,7 @@ import ReportDeva from '@indra.ai/deva.report';
 A running Deva carries two separate licenses, and each is checked on its own.
 
 - **The core license** comes through the client data as `client.VLA`. Deva Core checks it against the core package's VLA at the start of `init`.
-- **The agent license** comes through the license feature data as `features.license.devas.report`. Deva Core 1.67.26 checks it against the VLA in Report Deva's own `package.json` right after the features load and before `onInit`. Report Deva has no `onInit` of its own, so it has no license check of its own to change or remove.
+- **The agent license** comes through the license feature data as `features.license.devas.report`. Deva Core checks it against the VLA in Report Deva's own `package.json` right after the features load and before `onInit`. Report Deva has no `onInit` of its own, so it has no license check of its own to change or remove.
 
 The agent check compares the sha256 of the whole VLA object, so every field has to match exactly.
 

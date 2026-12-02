@@ -1,5 +1,7 @@
 # Report Deva
 
+[![npm](https://img.shields.io/npm/v/@indra.ai/deva.report)](https://www.npmjs.com/package/@indra.ai/deva.report) [![Tests](https://github.com/indraai/deva.report/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.report/actions/workflows/test.yml)
+
 Report Deva is the chain-of-custody reporting agent for Indra.ai and Deva.world. Its agent key is `report`. It writes report packets into a MongoDB `reports` collection. Commands talk to it directly with `/write` or, from another Deva, with `#report write`.
 
 ## Requirements

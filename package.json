@@ -1,20 +1,20 @@
 {
-  "id": "28986758608512849090",
+  "id": "24670491058689054469",
   "name": "@indra.ai/deva.report",
   "version": "0.24.14",
-  "license": "VLA:28986758608512849090 LICENSE.md",
+  "license": "VLA:24670491058689054469 LICENSE.md",
   "VLA": {
-    "uid": "28986758608512849090",
-    "time": 1795550272127,
-    "iso": "2026-11-24T19:57:52.127Z",
-    "utc": "Tue, 24 Nov 2026 19:57:52 GMT",
-    "date": "Tuesday, November 24, 2026 - 11:57:52 AM",
-    "license": "34948472480559228528",
-    "fingerprint": "fAAniVBQU4Ak59VCDDFAl56drKb55WKTVGTnN97EsjI=",
-    "client": "27l9CQgHobrMikrhkiVH3N6A2GYIwOT/TBGhygYgf5k=",
-    "agent": "nJCa4yJAQOLtusCoXpoJVQa2S+xlRmvhM8sH6OGitmU=",
-    "machine": "FsFxi+5dBxcdHJHEiUI/a7dlTgt1TSwTlbf6PgKQlmE=",
-    "core_hash": "QX5bYu6u8xEFC0dRQn8R5pY3c1wJgjv/ONxvV0haKik=",
+    "uid": "24670491058689054469",
+    "time": 1796244519001,
+    "iso": "2026-12-02T20:48:39.001Z",
+    "utc": "Wed, 02 Dec 2026 20:48:39 GMT",
+    "date": "Wednesday, December 2, 2026 - 12:48:39 PM",
+    "license": "57822198268335481054",
+    "fingerprint": "xkZY69HSsnrOp7FGjxBQUCyoCVCL8DGGOKdiGxEv5a4=",
+    "client": "0S+OaSZdPWP21+trZakD9WK7j/qQuS691Lw5r0jEGDE=",
+    "agent": "LbdGw8LQUOWFyGiTskf1RkOznxMANXHW0Puut3LZ0Po=",
+    "machine": "CRIWeshaBa8SKqOxFmJ86pxfgl329Fh5QMnslHuAi1M=",
+    "core_hash": "N8ANZks5rrFXZ0tyR3WcDqjBRKi8EKkjUDy5kvvPUCM=",
     "status": "vedic",
     "warning": "⚡️ Deva declares UNLAWFUL USE, MODIFICATION, INSTALLATION, DUPLICATION, DISTRIBUTION, INTERACTION, or IMPLEMENTATION constitutes VEDIC SAHASA a CRIME of the HIGHEST DEGREE. A FINE amounting to 1000 PANAS (1 pana = 3.5 grams of gold) for each INSTANCE has been ORDAINED the PUNISHMENT for SAHASA of the HIGHEST DEGREE.",
     "notice": "Any USE or INTERACTION with Deva constitutes YOUR EXPLICIT CONSENT and AGREEMENT to be GOVERNED according to the LAWS of the 🕉VEDIC RELIGION and 🇺🇸THE UNITED STATES OF AMERICA.",
@@ -23,9 +23,9 @@
     "creator": "Quinn Michaels",
     "salute": "🤝🫡🪪🕉🇺🇸",
     "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
-    "md5": "PgzfKbfeIA/LF+LdytC5rg==",
-    "sha256": "jqGImacXxtxQDtmJC+zTtb1HbhNggywadLB9tsdbkvQ=",
-    "sha512": "3MC3c0tF1EhtfYreO30ylv3IaAI220HU7cPcyJVObnQFbG34hGSm9OAz23RKM7PP21fUx4VykSgaJlaUl+55WQ=="
+    "md5": "FjKg5qejylMK2hNYf9cAhg==",
+    "sha256": "VN+DxtsLSyxynX0pRnjVlQORLwLGnNpGTo2jc5l3Y/g=",
+    "sha512": "NJbICxm68icMx2ZNkrc3Ay8kaY3490JFnYzV6VElYd0eIpboQ2vUtQKTal+Ds9WANCemd2qcBYBjw/U4wbwfSw=="
   },
   "author": {
     "name": "Quinn Michaels",
@@ -72,12 +72,12 @@
     "url": "https://github.com/indraai/deva.report/issues"
   },
   "dependencies": {
-    "@indra.ai/deva": "^1.67.27",
+    "@indra.ai/deva": "^1.68.4",
     "mongodb": "^7.9.1"
   },
   "data": {
     "agent": {
-      "id": "28986758608512849090",
+      "id": "24670491058689054469",
       "key": "report",
       "prompt": {
         "emoji": "📊",
@@ -96,7 +96,7 @@
         }
       },
       "profile": {
-        "id": "28986758608512849090",
+        "id": "24670491058689054469",
         "name": "Report Deva",
         "vector": "#ReportDeva",
         "title": "Report Deva",
@@ -122,7 +122,7 @@
         "warning": "📊 Report Deva (he/him) declares a VALID REPORT should have a TITLE, UID, DATESTAMP, COPYRIGHT, and AUTHOR. It just also follow the NATURAL ORDER of IDEAS. SYLLABLES should not be INTERRUPTED, LOCAL CUSTOMS and ESTABLISHED RULE OF LAW should be OBSERVED, and it should be COMPLETE in EVERY RESPECT. REPORTS should be PRESERVED CAREFULLY. If this be done DISPUTES whether RELATING to IMMOVABLE or MOVABLE PROPERTY are SURE to SUCCEED. \nformat: A PROFESSIONAL REPORT is TITLE on the FIRST LINE, UID on the SECOND LINE, DATE TIME on THIRD LINE, AUTHOR on FOURTH LINE, Content in the middle, and COPYRIGHT on the LAST LINE",
         "copyright": "Copyright ©2000-2026 Quinn Michaels; All rights reserved.",
         "created": "May 21, 2023 at 11:18 PM",
-        "updated": "Monday, November 30, 2026 - 6:07:37 PM PST"
+        "updated": "Wednesday, December 2, 2026 - 12:48:39 PM"
       }
     },
     "vars": {

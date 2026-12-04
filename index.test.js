@@ -100,7 +100,7 @@ test('report data has no placeholders left', () => {
 	assert.doesNotMatch(pkg.copyright, PLACEHOLDER, 'package.json copyright');
 });
 
-test('methods.write, func.write, onReady, onStop, and onError exist', () => {
+test('methods.write, func.write, onReady, and onStop exist', () => {
 	assert.equal(typeof REPORT.methods.write, 'function', 'methods.write');
 	assert.equal(typeof REPORT.func.write, 'function', 'func.write');
 	assert.equal(typeof REPORT.onReady, 'function', 'onReady');

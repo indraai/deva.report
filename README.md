@@ -6,7 +6,7 @@ Report Deva is the chain-of-custody reporting agent for Indra.ai and Deva.world.
 
 ## Requirements
 
-- Node.js with npm. Report Deva's `package.json` sets no `engines`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
+- Node.js with npm. Report Deva's `package.json`sets`"node": ">=22"`and`"npm": ">=9.5.1"`. Deva Core declares `"node": ">=22"`and`"npm": ">=9.5.1"`in its own`package.json`.
 - A project with `"type": "module"` in its `package.json`. Report Deva is an ES module.
 - `@indra.ai/deva` (Deva Core) and `mongodb`. Both install with Report Deva.
 - A MongoDB server if you want reports saved. A local `mongod` at `mongodb://127.0.0.1:27017` is enough.
@@ -161,7 +161,7 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 
 - report builds as a Deva and waits offline before init
 - report data has no placeholders left
-- `methods.write`, `func.write`, `onReady`, `onStop`, and `onError` exist
+- `methods.write`, `func.write`, `onReady`, and `onStop` exist
 - report comes online and walks to ready
 - report agent matches the package
 - report utils answer with trimmed text

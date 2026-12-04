@@ -105,7 +105,6 @@ test('methods.write, func.write, onReady, and onStop exist', () => {
 	assert.equal(typeof REPORT.func.write, 'function', 'func.write');
 	assert.equal(typeof REPORT.onReady, 'function', 'onReady');
 	assert.equal(typeof REPORT.onStop, 'function', 'onStop');
-	assert.equal(typeof REPORT.onError, 'function', 'onError');
 });
 
 test('report comes online and walks to ready', async () => {

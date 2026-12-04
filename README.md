@@ -6,7 +6,7 @@ Report Deva is the chain-of-custody reporting agent for Indra.ai and Deva.world.
 
 ## Requirements
 
-- Node.js with npm. Report Deva's `package.json`sets`"node": ">=22"`and`"npm": ">=9.5.1"`. Deva Core declares `"node": ">=22"`and`"npm": ">=9.5.1"`in its own`package.json`.
+- Node.js with npm. Report Deva's `package.json` sets `"node": ">=22"` and `"npm": ">=9.5.1"`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
 - A project with `"type": "module"` in its `package.json`. Report Deva is an ES module.
 - `@indra.ai/deva` (Deva Core) and `mongodb`. Both install with Report Deva.
 - A MongoDB server if you want reports saved. A local `mongod` at `mongodb://127.0.0.1:27017` is enough.
@@ -111,7 +111,7 @@ Talk to Report Deva with `/write` when it is the current agent, or with `#report
 | --- | --- |
 | `/write` | Inserts the command packet into the `reports` collection of `this.vars.database`. It returns `{text: 'see data', html: '<p>see data</p>', data}`, where `data` is the MongoDB `insertOne` result (`acknowledged` and `insertedId`). |
 
-`methods.write(packet)` is the method behind that command. It always calls `func.write('reports', packet)` and returns `{text, html, data}`, where `data` is whatever `func.write` returned. The packet is stored as it was passed in. If the insert fails, `methods.write` catches the error and returns `this.err(err, packet)`, which goes through `onError`. If there is no MongoDB client, `func.write` returns `undefined` and `data` is `undefined`.
+`methods.write(packet)` is the method behind that command. It always calls `func.write('reports', packet)` and returns `{text, html, data}`, where `data` is whatever `func.write` returned. The packet is stored as it was passed in. If the insert fails, `methods.write` catches the error and returns `this.err(err, packet)`. If there is no MongoDB client, `func.write` returns `undefined` and `data` is `undefined`.
 
 ## Functions
 
@@ -136,7 +136,6 @@ Help lives in two Feecting files. `help/main.feecting` is the main help page, wi
 | `translate`, `parse`, `process` | utils | Each returns its input trimmed. |
 | `onReady` | lifecycle | Builds the MongoDB client from the report feature's `global.mongo` and prompts the ready message. |
 | `onStop` | lifecycle | Waits for writes in flight, closes the MongoDB client if there is one, then calls `this.close(data, resolve)`. |
-| `onError` | lifecycle | Prompts `💣 ERROR!`, logs the error, and returns `reject(err)` or `Promise.reject(err)`. |
 | `modules.client` | module | The `MongoClient`, set in `onReady` when a `uri` is given. |
 
 The `vars` in `package.json` hold the prompt `messages`. `this.vars.database` is set in `onReady` to `<database>_<client id>`, built from `global.mongo.database` and the client's id.
